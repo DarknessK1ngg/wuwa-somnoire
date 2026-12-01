@@ -308,9 +308,11 @@ export default function Section({ id, go, settings }) {
         <motion.span className="sec-num" initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.2 }}>{sec.num}</motion.span>
         <h2 className="sec-title">
           {sec.title.split(' ').map((w, i) => (
-            <motion.span key={i} initial={{ opacity: 0, y: '0.5em', filter: 'blur(10px)' }} animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }} transition={{ delay: 0.15 + i * 0.08, duration: 0.8, ease }}>
-              {w}
-            </motion.span>
+            <span key={i} className="w">
+              <motion.span initial={{ y: '108%', rotate: 4 }} animate={{ y: 0, rotate: 0 }} transition={{ delay: 0.12 + i * 0.09, duration: 1.05, ease }} style={{ '--i': i }}>
+                {w}
+              </motion.span>
+            </span>
           ))}
         </h2>
         <motion.p className="sec-lead" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.5, duration: 0.8 }}>{sec.lead}</motion.p>

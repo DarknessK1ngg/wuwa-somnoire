@@ -20,6 +20,7 @@ import Depth from './components/Depth'
 import Stars from './components/Stars'
 import Trail from './components/Trail'
 import Cursor from './components/Cursor'
+import Polish from './components/Polish'
 import { setSound } from './sound'
 import { CHARACTERS, INNER_UI } from './characters'
 import { SECTIONS } from './content'
@@ -164,6 +165,7 @@ export default function App() {
       <AnimatePresence>{view === 'intro' && film && <Film key="film" onDone={() => setFilm(false)} sound={settings.s.sound} toggleSound={() => settings.update({ sound: !settings.s.sound })} />}</AnimatePresence>
       <Stars on={settings.s.motion} />
       <Cursor />
+      <Polish />
       <Depth view={view} go={go} />
       {view.startsWith('c-') && <Trail key={view} id={view.slice(2)} />}
       <AnimatePresence>{search && <Search key="search" close={() => setSearch(false)} go={go} />}</AnimatePresence>
